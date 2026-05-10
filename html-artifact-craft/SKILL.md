@@ -33,11 +33,21 @@ Every HTML artifact should have:
 
 1. A clear purpose in the title and first screen.
 2. Visual hierarchy that helps scanning: sections, cards, tables, tabs, or diagrams.
-3. The source context needed to trust the output: file names, PR scope, assumptions, or data origin.
+3. The source context needed to trust the output: which files were read, total scope (lines / files analyzed), any files intentionally excluded, key assumptions made. For codebase surveys, include a data provenance footer stating the read scope (e.g., "Generated from reading all 26 headers and 22 source files").
 4. A task-appropriate layout: grid for comparison, annotated diff for review, diagram plus snippets for explanation, form/editor for structured changes.
-5. For interactive tools, an export/copy path back to Claude Code: copy prompt, copy JSON, copy Markdown, copy diff, or download data.
+5. A path back to the source of truth. For interactive editors: an export/copy button (copy prompt, copy JSON, copy Markdown, copy diff, or download data). For reference artifacts (code explanations, codebase surveys, PR reviews): a data provenance note saying what was read and when. For comparison/planning artifacts: enough file paths and line numbers that the reader can verify claims in the original code.
 
 Default to a single self-contained HTML file with inline CSS and JS. Use external or local assets only when they are explicitly needed and stable.
+
+### Sizing: single page vs multi-page
+
+Start with a single self-contained HTML file. Split into multiple interlinked pages when:
+
+- The content exceeds ~1500 lines of HTML (becomes slow to load or scroll).
+- The reader needs a "scan first, dive deep later" experience — different readers care about different sections (e.g., PM reads the overview, engineers read the architecture details).
+- The job is a large codebase survey (40+ files) where per-module detail pages keep each file focused.
+
+When splitting, follow the Thariq pattern (demo at <https://thariqs.github.io/html-effectiveness/>): an index page with a card grid, each card showing a thumbnail SVG + title + one-line description + the linked filename.
 
 ## Use Markdown When
 
@@ -58,6 +68,7 @@ Use Markdown for:
 | Plan implementation | Sections for scope, data flow, mockups, risks, tests |
 | Prototype design | Live preview with sliders and copy-parameters button |
 | Edit structured data | Form or draggable board with validation and copy-diff |
+| Survey a codebase | File tree with line counts, SVG architecture diagram, per-module deep-dive cards, API surface table, build/test overview, roadmap timeline. For large codebases, split into an index page + per-module detail pages. |
 | Research report | TOC, summary cards, evidence sections, diagrams |
 
 ## Example Prompt
@@ -68,7 +79,7 @@ Create a single self-contained HTML artifact explaining this PR. Focus on the st
 
 ## Article Prompt Shapes
 
-Use these shapes from Thariq's article when they match the job:
+Use these shapes from Thariq's article ([The unreasonable effectiveness of HTML](https://x.com/trq212/status/2052809885763747935); interactive demo gallery at <https://thariqs.github.io/html-effectiveness/>) when they match the job:
 
 - Compare several distinct product or UI directions in one HTML grid, with each option labeled by tradeoff.
 - Create an implementation plan as HTML with mockups, data flow, important snippets, risks, and tests.
@@ -86,7 +97,9 @@ Use these shapes from Thariq's article when they match the job:
 | Styled Markdown in an HTML shell | Add layout, visual grouping, diagrams, or interaction. |
 | HTML for a simple answer | Use Markdown. |
 | Missing export from an editor | Add copy as prompt/JSON/Markdown/diff. |
-| Unclear source context | Show files, data origin, assumptions, and scope. |
-| Too much visual chrome | Keep styling quiet and make the content easier to inspect. |
+| Missing data provenance in a reference artifact | Add a footer or note stating which files were read, total scope, and when the analysis was run. |
+| Unclear source context | Show file paths, line numbers, data origin, assumptions, and scope — not just a summary. |
+| Too much visual chrome | Keep styling quiet and make the content easier to inspect. Simple media queries for mobile readability are functional, not chrome — but avoid multi-breakpoint responsive frameworks for one-shot artifacts. |
 | Huge unfocused diagrams | Diagram the decision or flow the user needs now. |
+| Over-engineered responsive layout | A `@media` query to restack columns on narrow screens is functional. A full responsive system with hamburger menus and animated breakpoint transitions is over-design. One or two breakpoints max. |
 
