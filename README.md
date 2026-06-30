@@ -14,6 +14,19 @@ Copy the skill folder into your agent skills directory:
 cp -R html-artifact-craft ~/.agents/skills/
 ```
 
+For Claude Code:
+
+```bash
+cp -R html-artifact-craft ~/.claude/skills/
+```
+
+For a project-local Claude Code install:
+
+```bash
+mkdir -p .claude/skills
+cp -R html-artifact-craft .claude/skills/
+```
+
 For Codex:
 
 ```bash
@@ -25,4 +38,3 @@ cp -R html-artifact-craft ~/.codex/skills/
 ```bash
 bash scripts/verify-skill.sh
 ```
-
